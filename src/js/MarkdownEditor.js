@@ -6,8 +6,7 @@
  * Licensed under the Apache-2.0 license.
  */
 
-/* globals SimpleMDE marked hljs*/
-/* exported MarkdownEditor */
+/* globals SimpleMDE marked hljs Wirecloud */
 
 var MarkdownEditor = (function () {
 
@@ -18,7 +17,7 @@ var MarkdownEditor = (function () {
     // =========================================================================
     var toolbarButton;
 
-    var MarkdownEditor = function MarkdownEditor() {
+    var MarkdownEditor = function MarkdownEditor(MashupPlatform, shadowDOM, extra) {
         // Allow links to be clicked
         var markdown_renderer = new marked.Renderer();
         markdown_renderer.link = function (href, title, text) {
@@ -36,6 +35,7 @@ var MarkdownEditor = (function () {
             out += 'target="_blank"> ' + text + '</a>';
             return out;
         };
+
         marked.setOptions({
             xhtml: true,
             renderer: markdown_renderer,
@@ -49,13 +49,15 @@ var MarkdownEditor = (function () {
             }
         });
 
+        const body = shadowDOM.querySelector("body");
+
         SimpleMDE.toggleFullScreen = toggleFullScreen;
         SimpleMDE.prototype.toggleFullScreen = function () {
-            toggleFullScreen(this);
+            toggleFullScreen(this, body);
         };
 
         var simplemde = new SimpleMDE({
-            element: document.getElementById("textareaId"),
+            element: shadowDOM.getElementById("textareaId"),
             spellChecker: false,
             previewRender: function (plainText) {
                 return marked(plainText);
@@ -81,7 +83,9 @@ var MarkdownEditor = (function () {
                 },
                 {
                     name: "fullscreen",
-                    action: toggleFullScreen,
+                    action: (editor) => {
+                        toggleFullScreen(editor, body);
+                    },
                     className: "fa fa-arrows-alt no-disable no-mobile",
                     title: "Fullscreen"
                 },
@@ -161,7 +165,7 @@ var MarkdownEditor = (function () {
         cm.refresh();
     };
 
-    var toggleFullScreen = function toggleFullScreen(editor) {
+    var toggleFullScreen = function toggleFullScreen(editor, body) {
 
         // Set fullscreen
         // var cm = editor.codemirror;
@@ -174,7 +178,7 @@ var MarkdownEditor = (function () {
             toolbarButton.className += " active";
 
             // enter full-screen
-            var e = document.body;
+            var e = body;
             if (e.requestFullscreen) {
                 e.requestFullscreen();
             } else if (e.webkitRequestFullscreen) {
@@ -204,16 +208,6 @@ var MarkdownEditor = (function () {
         toolbarButton.className = toolbarButton.className.replace(/\s*active\s*/g, "");
     }
 
-    // =========================================================================
-    // PRIVATE MEMBERS
-    // =========================================================================
-
-    /* test-code */
-    MarkdownEditor.prototype = {
-    };
-
-    /* end-test-code */
-
-    return MarkdownEditor;
+    Wirecloud.registerWidgetClass(document.currentScript, MarkdownEditor);
 
 })();
