@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<widget xmlns="http://wirecloud.conwet.fi.upm.es/ns/macdescription/1" vendor="CoNWeT" name="markdown-editor" version="0.1.2">
+<widget xmlns="http://wirecloud.conwet.fi.upm.es/ns/macdescription/1" vendor="CoNWeT" name="markdown-editor" version="0.2.0">
+    <macversion>2</macversion>
 
     <details>
         <title>Markdown editor widget</title>
@@ -30,5 +31,12 @@
 
     <contents src="index.html" useplatformstyle="true" />
     <rendering height="300px" width="30%"/>
+
+    <scripts>
+        <script src="lib/js/marked.min.js" />
+        <script src="lib/js/simplemde.min.js" />
+        <script src="lib/js/highlight.pack.js" />
+        <script src="js/MarkdownEditor.js" />
+    </scripts>
 
 </widget>
